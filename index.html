@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankita — ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#ffffff;
+  --off:#faf9f6;
+  --ink:#0f0e0c;
+  --muted:#6b6860;
+  --border:#e5e2da;
+  --lime:#c8f542;
+  --violet:#7c4dff;
+  --coral:#ff4d6d;
+  --sky:#00bcd4;
+  --amber:#ffab00;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--off);
+  color:var(--ink);
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,249,246,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1.5px solid var(--border);
+  padding:0.875rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-weight:900;font-size:1.125rem;letter-spacing:-0.03em}
+.logo span{color:var(--violet)}
+nav ul{display:flex;gap:1.75rem;list-style:none}
+nav a{
+  font-weight:700;font-size:0.8125rem;letter-spacing:0.04em;
+  text-transform:uppercase;text-decoration:none;color:var(--muted);
+  transition:color .18s;
+}
+nav a:hover{color:var(--violet)}
+
+/* ── HERO ── */
+.hero{
+  padding:5rem 2rem 4rem;
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--violet);
+  background:rgba(124,77,255,0.08);
+  border:1.5px solid rgba(124,77,255,0.2);
+  border-radius:100px;padding:0.3rem 0.9rem;margin-bottom:1.25rem;
+  font-weight:500;
+}
+.hero-eyebrow::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--violet);display:inline-block;
+}
+h1{
+  font-size:clamp(3rem,5.5vw,4.75rem);
+  font-weight:900;line-height:1.0;letter-spacing:-0.04em;
+  margin-bottom:1.5rem;
+}
+h1 .hi{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:1.0625rem;color:var(--muted);line-height:1.75;
+  max-width:44ch;margin-bottom:2rem;font-weight:500;
+}
+.cta-row{display:flex;gap:0.875rem;flex-wrap:wrap}
+.btn{
+  font-weight:800;font-size:0.875rem;letter-spacing:0.02em;
+  padding:0.8rem 1.75rem;border-radius:100px;
+  text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s;
+  border:2px solid transparent;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.12)}
+.btn-fill{background:var(--violet);color:#fff;border-color:var(--violet)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--white)}
+
+/* ── HERO CARD ── */
+.hero-card{
+  background:var(--white);
+  border:2px solid var(--border);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:8px 8px 0 var(--lime);
+}
+.hero-card-top{
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  padding:2rem 1.75rem 1.5rem;
+  color:#fff;
+}
+.avatar{
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;font-weight:900;margin-bottom:0.875rem;
+  border:2px solid rgba(255,255,255,0.4);
+}
+.card-name{font-size:1.25rem;font-weight:900;letter-spacing:-0.02em}
+.card-role{font-size:0.8125rem;opacity:0.85;font-weight:500;margin-top:0.2rem}
+.hero-card-body{padding:1.5rem 1.75rem}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:0.875rem;margin-bottom:1.25rem}
+.stat-box{background:var(--off);border-radius:12px;padding:0.875rem 1rem}
+.stat-box .num{font-size:1.625rem;font-weight:900;letter-spacing:-0.04em;line-height:1;color:var(--violet)}
+.stat-box .lbl{font-size:0.75rem;color:var(--muted);font-weight:700;margin-top:0.2rem;text-transform:uppercase;letter-spacing:0.04em}
+.card-divider{height:1.5px;background:var(--border);margin:1rem 0}
+.edu-row{display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0}
+.edu-name{font-weight:700;font-size:0.9rem}
+.edu-sub{font-size:0.75rem;color:var(--muted);font-weight:500}
+.edu-grade{
+  font-family:'DM Mono',monospace;font-size:0.8125rem;font-weight:500;
+  color:var(--violet);background:rgba(124,77,255,0.08);
+  padding:0.2rem 0.6rem;border-radius:6px;
+}
+
+/* ── SECTIONS ── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 2rem}
+section{padding:5rem 0}
+.sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem}
+.sec-num{font-family:'DM Mono',monospace;font-size:0.8125rem;color:var(--coral);font-weight:500;letter-spacing:0.08em}
+h2{font-size:2rem;font-weight:900;letter-spacing:-0.03em}
+.sec-line{flex:1;height:2px;background:var(--border);border-radius:2px}
+
+/* ── PROJECTS ── */
+.projects-bg{background:var(--white);border-top:2px solid var(--border);border-bottom:2px solid var(--border)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.proj-card{
+  border-radius:20px;padding:1.75rem;
+  border:2px solid var(--border);background:var(--off);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  text-decoration:none;color:inherit;display:block;position:relative;overflow:hidden;
+}
+.proj-card:hover{transform:translateY(-4px);border-color:var(--violet);box-shadow:6px 6px 0 var(--lime)}
+.proj-stripe{position:absolute;top:0;left:0;right:0;height:5px;border-radius:20px 20px 0 0}
+.s-violet{background:linear-gradient(90deg,var(--violet),var(--coral))}
+.s-sky{background:linear-gradient(90deg,var(--sky),var(--lime))}
+.s-amber{background:linear-gradient(90deg,var(--amber),var(--coral))}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;margin-top:0.5rem}
+.proj-title{font-size:1.0625rem;font-weight:800;letter-spacing:-0.02em;line-height:1.25}
+.proj-badge{font-family:'DM Mono',monospace;font-size:0.7rem;padding:0.25rem 0.6rem;border-radius:6px;font-weight:500;white-space:nowrap}
+.b-violet{background:rgba(124,77,255,0.1);color:var(--violet)}
+.b-sky{background:rgba(0,188,212,0.1);color:#007a8a}
+.b-amber{background:rgba(255,171,0,0.15);color:#a06000}
+.proj-desc{font-size:0.875rem;color:var(--muted);line-height:1.7;margin-bottom:1.25rem;font-weight:500}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.375rem;margin-bottom:1.25rem}
+.tag{font-family:'DM Mono',monospace;font-size:0.6875rem;padding:0.2rem 0.6rem;background:var(--white);border:1.5px solid var(--border);border-radius:6px;color:var(--muted)}
+.proj-foot{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1.5px solid var(--border)}
+.proj-date{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted)}
+.proj-link{font-size:0.8125rem;font-weight:700;color:var(--violet);text-decoration:none}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.skill-block{
+  background:var(--white);border:2px solid var(--border);border-radius:16px;padding:1.5rem;
+  transition:border-color .18s,box-shadow .18s;
+}
+.skill-block:hover{border-color:var(--violet);box-shadow:4px 4px 0 var(--lime)}
+.skill-head{font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.d-violet{background:var(--violet)}
+.d-coral{background:var(--coral)}
+.d-sky{background:var(--sky)}
+.d-amber{background:var(--amber)}
+.d-lime{background:#7ab800}
+.d-ink{background:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:0.375rem}
+.pill{
+  font-weight:700;font-size:0.8125rem;
+  padding:0.3rem 0.75rem;border-radius:100px;
+  background:var(--off);border:1.5px solid var(--border);
+  transition:background .15s,border-color .15s,color .15s;cursor:default;
+}
+.pill:hover{background:var(--violet);border-color:var(--violet);color:#fff}
+
+/* ── ACHIEVEMENTS ── */
+.ach-bg{background:var(--white);border-top:2px solid var(--border);border-bottom:2px solid var(--border)}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.ach-card{
+  background:var(--off);border:2px solid var(--border);border-radius:16px;
+  padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;
+  transition:border-color .18s,transform .18s;
+}
+.ach-card:hover{border-color:var(--coral);transform:translateY(-3px)}
+.ach-icon{width:40px;height:40px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.i-violet{background:rgba(124,77,255,0.12)}
+.i-coral{background:rgba(255,77,109,0.12)}
+.i-sky{background:rgba(0,188,212,0.12)}
+.i-amber{background:rgba(255,171,0,0.15)}
+.ach-text{font-weight:700;font-size:0.9375rem;line-height:1.4}
+.ach-year{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin-top:0.35rem}
+
+/* ── CONTACT ── */
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.contact-blurb{font-size:1.0625rem;color:var(--muted);line-height:1.75;font-weight:500;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:0.75rem}
+.clink{
+  display:flex;align-items:center;gap:0.875rem;
+  padding:1rem 1.25rem;background:var(--white);
+  border:2px solid var(--border);border-radius:14px;
+  text-decoration:none;color:var(--ink);font-weight:700;font-size:0.9375rem;
+  transition:border-color .18s,transform .15s,background .15s;
+}
+.clink:hover{border-color:var(--violet);background:rgba(124,77,255,0.04);transform:translateX(4px)}
+.clink-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-mail{background:rgba(255,77,109,0.12)}
+.ci-gh{background:rgba(15,14,12,0.08)}
+.ci-li{background:rgba(0,119,181,0.1)}
+.ci-ph{background:rgba(124,77,255,0.1)}
+.clink-label{font-size:0.75rem;color:var(--muted);font-weight:500}
+.contact-deco{
+  background:linear-gradient(145deg,var(--violet),var(--coral) 60%,var(--amber));
+  border-radius:24px;padding:3rem 2.5rem;color:#fff;text-align:center;
+  box-shadow:8px 8px 0 var(--lime);
+}
+.deco-big{font-size:4rem;margin-bottom:0.5rem}
+.deco-title{font-size:1.75rem;font-weight:900;letter-spacing:-0.03em;margin-bottom:0.5rem}
+.deco-sub{font-size:0.9375rem;opacity:0.85;font-weight:500}
+
+footer{border-top:2px solid var(--border);padding:2rem;text-align:center;font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--muted)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .65s ease both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr;padding-top:4rem}
+  .contact-inner{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Ankita<span>.</span></div>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow fu">B.Tech CSE · IIIT Una · Batch 2028</div>
+    <h1 class="fu d1">
+      Building<br>intelligent<br><span class="hi">machines.</span>
+    </h1>
+    <p class="hero-sub fu d2">
+      Hi, I'm Ankita — an ML engineer in the making. I build deep learning systems from scratch: transformers, autonomous driving models, NLP pipelines and more.
+    </p>
+    <div class="cta-row fu d3">
+      <a href="https://github.com/ankita4264" target="_blank" class="btn btn-fill">View GitHub →</a>
+      <a href="https://www.linkedin.com/in/ankita4264/" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="hero-card fu d2">
+    <div class="hero-card-top">
+      <div class="avatar">A</div>
+      <div class="card-name">Ankita</div>
+      <div class="card-role">ML Engineer · CSE · Roll 24108</div>
+    </div>
+    <div class="hero-card-body">
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">8.0</div><div class="lbl">Current CGPA</div></div>
+        <div class="stat-box"><div class="num">150+</div><div class="lbl">DSA Solved</div></div>
+        <div class="stat-box"><div class="num">53.58</div><div class="lbl">BLEU Score</div></div>
+        <div class="stat-box"><div class="num">3</div><div class="lbl">ML Projects</div></div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="edu-row">
+        <div><div class="edu-name">IIIT Una</div><div class="edu-sub">B.Tech · 2024–2028</div></div>
+        <div class="edu-grade">8.0 CGPA</div>
+      </div>
+      <div class="edu-row" style="margin-top:0.5rem">
+        <div><div class="edu-name">CBSE XII</div><div class="edu-sub">2023</div></div>
+        <div class="edu-grade">91.8%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-bg">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01 —</span>
+      <h2>Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="proj-grid">
+
+      <a href="https://github.com/ankita4264/Translater-TRANSFORMER-L2L-" target="_blank" class="proj-card">
+        <div class="proj-stripe s-violet"></div>
+        <div class="proj-top">
+          <div class="proj-title">English → German Translator</div>
+          <span class="proj-badge b-violet">BLEU 53.58</span>
+        </div>
+        <p class="proj-desc">Built a full Transformer encoder–decoder from scratch in PyTorch — positional encoding, multi-head self-attention, feed-forward blocks. Trained on a bilingual corpus of 10,000 sentences.</p>
+        <div class="proj-tags">
+          <span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">NLP</span><span class="tag">seq2seq</span>
+        </div>
+        <div class="proj-foot">
+          <span class="proj-date">Nov – Dec 2025</span>
+          <span class="proj-link">View repo →</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/ankita4264/Self_Driving_Car_END-to-End-Lane-Following-main" target="_blank" class="proj-card">
+        <div class="proj-stripe s-sky"></div>
+        <div class="proj-top">
+          <div class="proj-title">Self-Driving Car — Lane Following</div>
+          <span class="proj-badge b-sky">25–30 FPS</span>
+        </div>
+        <p class="proj-desc">CNN model mapping front-camera frames to steering angles. Trained on 70K+ labeled images with augmentation (flip, brightness, crop), improving accuracy by 15%. Real-time inference pipeline.</p>
+        <div class="proj-tags">
+          <span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">OpenCV</span><span class="tag">CNN</span>
+        </div>
+        <div class="proj-foot">
+          <span class="proj-date">Jul – Aug 2025</span>
+          <span class="proj-link">View repo →</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/ankita4264/Quora_Question_Pairs-NLP--main" target="_blank" class="proj-card">
+        <div class="proj-stripe s-amber"></div>
+        <div class="proj-top">
+          <div class="proj-title">Quora Duplicate Detection</div>
+          <span class="proj-badge b-amber">Streamlit App</span>
+        </div>
+        <p class="proj-desc">NLP system to detect semantically equivalent question pairs. Advanced feature engineering on word overlaps & token counts with full EDA. Deployed as an interactive live web app.</p>
+        <div class="proj-tags">
+          <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Scikit-learn</span><span class="tag">Streamlit</span>
+        </div>
+        <div class="proj-foot">
+          <span class="proj-date">May – Jun 2025</span>
+          <span class="proj-link">View repo →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02 —</span>
+      <h2>Skills</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-head"><div class="dot d-violet"></div>Languages</div>
+        <div class="pills"><span class="pill">Python</span><span class="pill">C++</span><span class="pill">SQL</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-head"><div class="dot d-coral"></div>ML / AI</div>
+        <div class="pills"><span class="pill">Deep Learning</span><span class="pill">NLP</span><span class="pill">Computer Vision</span><span class="pill">Transformers</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-head"><div class="dot d-sky"></div>Frameworks</div>
+        <div class="pills"><span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">Keras</span><span class="pill">Hugging Face</span><span class="pill">Scikit-learn</span><span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">Streamlit</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-head"><div class="dot d-amber"></div>Databases</div>
+        <div class="pills"><span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">MongoDB</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-head"><div class="dot d-lime"></div>CS Core</div>
+        <div class="pills"><span class="pill">DSA</span><span class="pill">OOP</span><span class="pill">DBMS</span><span class="pill">OS</span><span class="pill">Networks</span><span class="pill">COA</span><span class="pill">Algorithms</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-head"><div class="dot d-ink"></div>Tools</div>
+        <div class="pills"><span class="pill">Git</span><span class="pill">Jupyter</span><span class="pill">Flask</span><span class="pill">Google Colab</span><span class="pill">Linux</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="ach-bg">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03 —</span>
+      <h2>Achievements</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card">
+        <div class="ach-icon i-violet">🧠</div>
+        <div><div class="ach-text">150+ DSA Problems solved on LeetCode & GeeksforGeeks</div><div class="ach-year">2025 – 2026</div></div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon i-sky">🎙</div>
+        <div><div class="ach-text">Event Host at MERAKI Technical Fest, IIIT Una</div><div class="ach-year">2025</div></div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon i-amber">🏆</div>
+        <div><div class="ach-text">Sports Championship Winner — Carrom, YALGAAR'24, IIIT Una</div><div class="ach-year">2024</div></div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon i-coral">🥉</div>
+        <div><div class="ach-text">Bronze Medalist — Inter IIIT Sports '25, Gwalior</div><div class="ach-year">March 2025</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04 —</span>
+      <h2>Get in touch</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="contact-inner">
+      <div>
+        <p class="contact-blurb">Open to internships, research collaborations, and interesting ML projects. Drop me a message — I'd love to connect.</p>
+        <div class="contact-links">
+
+          <a href="mailto:ankitasaroha55@gmail.com" class="clink">
+            <div class="clink-ico ci-mail">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <div>ankitasaroha55@gmail.com</div>
+              <div class="clink-label">Email</div>
+            </div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/ankita4264/" target="_blank" class="clink">
+            <div class="clink-ico ci-li">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#0077B5"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <div>
+              <div>linkedin.com/in/ankita4264</div>
+              <div class="clink-label">LinkedIn</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/ankita4264" target="_blank" class="clink">
+            <div class="clink-ico ci-gh">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#0f0e0c"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </div>
+            <div>
+              <div>github.com/ankita4264</div>
+              <div class="clink-label">GitHub</div>
+            </div>
+          </a>
+
+          <a href="tel:+918168443049" class="clink">
+            <div class="clink-ico ci-ph">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c4dff" stroke-width="2"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <div>+91 81684 43049</div>
+              <div class="clink-label">Phone</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="contact-deco">
+        <div class="deco-big">👋</div>
+        <div class="deco-title">Let's build something great.</div>
+        <div class="deco-sub">Internships · Research · Collaboration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted with HTML & CSS · Ankita · IIIT Una · 2024–2028</p>
+</footer>
+
+</body>
+</html>
